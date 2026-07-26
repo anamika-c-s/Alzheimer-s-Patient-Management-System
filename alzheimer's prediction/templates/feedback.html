@@ -1,0 +1,39 @@
+{% include 'admin_header.html' %}
+<center style="margin-top: 20%; margin-bottom: 15%;">
+
+    <table border="1" class="table table-striped">
+        <tr>
+            <th class="uppercase">Name</th>
+            <th class="uppercase">Feedback</th>
+            <th class="uppercase">Date</th>
+        </tr>
+        {% for i in data['view'] %}
+        <tr>
+            <td>{{i['first_name']}}</td>
+            <td>{{i['feedback']}}</td>
+            <td>{{i['date']}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</center>
+{% include 'footer.html' %}
+
+<style>
+    /* Center the text in the table cells */
+    table {
+        width: 100%; /* Makes the table take full width */
+        text-align: center; /* Centers text horizontally in all cells */
+        margin-top: 30px; /* Adds space above the table */
+    }
+
+    /* Make the table headings uppercase */
+    th.uppercase {
+        text-transform: uppercase; /* Makes all headings uppercase */
+    }
+
+    /* Add padding to table cells for better spacing */
+    td, th {
+        padding: 10px;
+        vertical-align: middle; /* Vertically center the text inside the cells */
+    }
+</style>

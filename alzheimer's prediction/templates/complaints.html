@@ -1,0 +1,79 @@
+{% include 'admin_header.html' %}
+{% if data['reply'] %}
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+    <h1>SEND REPLY</h1>
+    
+    <form action="" method="post">
+        <table>
+            <tr>
+                <th>Send reply:</th>
+                <td><textarea name="reply" class="form-control"></textarea></td> <!-- Changed <input type="textarea"> to <textarea> -->
+            </tr>
+            <tr>
+                <td><input type="submit" name="submit" class="btn btn-success"></td>
+            </tr>
+        </table>
+    </form>
+{% else %}
+<center style="margin-top: 20%; margin-bottom: 15%;">
+
+    <table border="1" class="table table-striped">
+        <tr>
+            <th class="uppercase">Name</th>
+            <th class="uppercase">Complaints</th>
+            <th class="uppercase">Reply</th>
+            <th class="uppercase">Date</th>
+        </tr>
+        {% for i in data['view'] %}
+        <tr>
+            <td>{{i['first_name']}}</td>
+            <td>{{i['description']}}</td>
+            <td><a href="?action=reply&id={{i['complaint_id']}}">reply</a></td>
+            <td>{{i['date']}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</center>
+{% endif %}
+{% include 'footer.html' %}
+
+<style>
+    /* Center the text in the table cells */
+    table {
+        width: 100%; /* Makes the table take full width */
+        text-align: center; /* Centers text horizontally in all cells */
+        margin-top: 30px; /* Adds space above the table */
+    }
+
+    /* Make the table headings uppercase */
+    th.uppercase {
+        text-transform: uppercase; /* Makes all headings uppercase */
+    }
+
+    /* Optional: Add padding to table cells for better spacing */
+    td, th {
+        padding: 10px;
+        vertical-align: middle; /* Vertically centers text inside the cells */
+    }
+
+    /* Styling for the reply textarea */
+    textarea.form-control {
+        width: 100%; /* Full width for the textarea */
+        height: 150px; /* Adjust height of the textarea */
+        padding: 10px;
+    }
+
+    /* Optional: Style for the button */
+    .btn-success {
+        padding: 10px 20px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .btn-success:hover {
+        background-color: #218838;
+    }
+</style>

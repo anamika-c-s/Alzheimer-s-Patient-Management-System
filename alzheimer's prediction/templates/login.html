@@ -1,0 +1,42 @@
+{% include 'public_header.html' %}
+<center style="margin-top: 20%; margin-bottom: 25%;">
+<!-- Stylish LOGIN Heading -->
+<h1 class="login-heading">LOGIN</h1>
+
+
+    <form action="" method="post">
+        <table>
+            <tr>
+                <th>Username:</th>
+                <td><input type="text" name="username" id="" class="form-control" style="margin-bottom: 15px;"></td>
+            </tr>
+            <tr>
+                <th>Password:</th>
+                <td><input type="password" name="password" id="" class="form-control" style="margin-bottom: 15px;"></td>
+            </tr>
+            <tr>
+                <!-- Centering the submit button -->
+                <td colspan="2" style="text-align:center;">
+                    <input type="submit" name="submit" id="" class="btn btn-success">
+                </td>
+            </tr>
+        </table>
+    </form>
+</center>
+
+{% include 'footer.html' %}
+
+<style>
+    /* Styling the LOGIN heading */
+    .login-heading {
+        font-family: 'Arial', sans-serif;
+        font-size: 48px; /* Larger size for the heading */
+        font-weight: bold;
+        color: #008080; /* Teal blue color */
+        text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2); /* Adds a soft shadow to the text */
+        text-align: center;
+        margin-bottom: 30px; /* Space below the heading */
+        letter-spacing: 2px; /* Adds spacing between letters */
+        text-transform: uppercase; /* Makes the text uppercase */
+    }
+</style>

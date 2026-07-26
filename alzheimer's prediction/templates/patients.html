@@ -1,0 +1,47 @@
+{% include 'admin_header.html' %}
+<center style="margin-top: 20%; margin-bottom: 15%;">
+
+    <table border="1" class="table table-striped">
+        <tr>
+            <th class="uppercase">Name</th>
+            <th class="uppercase">Gender</th>
+            <th class="uppercase">DOB</th>
+            <th class="uppercase">Phone</th>
+            <th class="uppercase">Blood Group</th>
+            <th class="uppercase">Height</th>
+            <th class="uppercase">Weight</th>
+            <th class="uppercase">Medical Details</th>
+        </tr>
+        {% for i in data['view'] %}
+        <tr>
+            <td>{{i['name']}}</td>
+            <td>{{i['gender']}}</td>
+            <td>{{i['dob']}}</td>
+            <td>{{i['phone']}}</td>
+            <td>{{i['blood_group']}}</td>
+            <td>{{i['height']}}</td>
+            <td>{{i['weight']}}</td>
+            <td>{{i['medical_details']}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</center>
+{% include 'footer.html' %}
+
+<style>
+    /* Center the text in table cells */
+    table {
+        width: 100%; /* Full width for the table */
+        text-align: center; /* Centers text in the entire table */
+    }
+
+    /* Make the table headers uppercase */
+    th.uppercase {
+        text-transform: uppercase; /* Makes all headings uppercase */
+    }
+
+    /* Optional: If you want more control, you can also style individual td */
+    td {
+        vertical-align: middle; /* Vertically centers the text in the cell */
+    }
+</style>
